@@ -18,6 +18,9 @@ fileExistenceTests:
   - name: msmtp
     path: /usr/bin/msmtp
     shouldExist: true
+  - name: No GYB update check
+    path: /app/src/noupdatecheck.txt
+    shouldExist: true
 
 # Note: CST replaces $NAME in a test's arguments itself, so don't use $ here.
 commandTests:

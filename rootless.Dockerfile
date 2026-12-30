@@ -16,7 +16,10 @@ RUN set -eu; \
   chown 1000:1000 /config; \
   wget -qO- "https://github.com/${GYB_REPO}/archive/refs/tags/${GYB_VERSION}.tar.gz" \
     | tar -zx --strip-components=1 -C /app/src; \
-  pip install --no-cache-dir --requirement /app/src/requirements.txt
+  pip install --no-cache-dir --requirement /app/src/requirements.txt; \
+  # GYB skips its update check (and a 15s pause when one is out) if this is next to gyb.py.
+  # Updates come from new images instead.
+  touch /app/src/noupdatecheck.txt
 
 COPY rootless/ /
 COPY common/ /
