@@ -7,12 +7,12 @@ command -v gh &> /dev/null || { echo "ERROR: GitHub CLI tool is not installed. P
 gh auth status &> /dev/null || { echo "ERROR: Please run 'gh auth login'"; exit 1; }
 
 # Current GYB releases
-GYB_RELS=($(gh api -X GET "repos/jay0lee/got-your-back/releases" --jq '.[].tag_name' | awk '{ print $1 }'))
+GYB_RELS=($(gh api --paginate "repos/GAM-team/got-your-back/releases" --jq '.[].tag_name'))
 
 # Loop through provided tags
 while (( "$#" )); do
   TAG="$1"
-  if [[ ! ${GYB_RELS[*]} =~ "$TAG" ]]
+  if [[ ! " ${GYB_RELS[*]} " == *" $TAG "* ]]
   then
     echo "'$TAG' does not appear to be a valid GYB release. Skipping"
   else

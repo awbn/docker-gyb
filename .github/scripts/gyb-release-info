@@ -1,11 +1,19 @@
 #!/usr/bin/env bash
 # Prints a GYB release's tag, version, islatest and revision as GITHUB_OUTPUT lines.
-# Defaults to the latest release. The tag comes from upstream and ends up in docker tags,
-# URLs and shell commands, so check its format before using it.
+# Defaults to the latest supported release. The tag comes from upstream and ends up in
+# docker tags, URLs and shell commands, so check its format before using it.
 set -euo pipefail
 repo=GAM-team/got-your-back
 
-latest=$(gh api "repos/${repo}/releases/latest" --jq .tag_name)
+# The newest major version these images support. GYB v2 changed its layout (no gyb.py or
+# requirements.txt), so stay on v1 until the images handle it. "Latest" means the newest
+# stable release of this major, for both the default tag and islatest.
+supported_major=1
+
+latest=$(gh api --paginate "repos/${repo}/releases" \
+  --jq '.[] | select((.draft or .prerelease) | not) | .tag_name' \
+  | { grep -E "^v${supported_major}\." || true; } | sort -V | tail -n1)
+[ -n "$latest" ] || { echo "ERROR: no GYB v${supported_major} release found" >&2; exit 1; }
 tag=${1:-$latest}
 for t in "$tag" "$latest"; do
   [[ "$t" =~ ^v[0-9]+(\.[0-9]+)*$ ]] || { echo "ERROR: not a GYB release tag: '${t}'" >&2; exit 1; }
