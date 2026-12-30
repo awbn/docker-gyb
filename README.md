@@ -1,5 +1,5 @@
 # [awbn/docker-gyb](https://github.com/awbn/docker-gyb)
-A containerized version of [Got Your Back](https://github.com/jay0lee/got-your-back) to make it easy to back up your Gmail account. Can run standalone or as  full/incremental cron jobs (default).
+A containerized version of [Got Your Back](https://github.com/GAM-team/got-your-back) to make it easy to back up your Gmail account. Can run standalone or as  full/incremental cron jobs (default).
 
 [![Build and tests](https://img.shields.io/github/actions/workflow/status/awbn/docker-gyb/docker.yml?branch=main&logo=github&style=for-the-badge)](https://github.com/awbn/docker-gyb/actions/workflows/docker.yml) [![GYB Release](https://img.shields.io/github/actions/workflow/status/awbn/docker-gyb/gyb_release.yml?branch=main&label=Release&logo=docker&style=for-the-badge)](https://github.com/awbn/docker-gyb/actions/workflows/gyb_release.yml) [![awbn/gyb](https://img.shields.io/docker/pulls/awbn/gyb?style=for-the-badge&logo=docker)](https://hub.docker.com/r/awbn/gyb)
 
@@ -7,7 +7,7 @@ A containerized version of [Got Your Back](https://github.com/jay0lee/got-your-b
 This is a multi-platform image which supports `linux/amd64` and `linux/arm64`. `linux/arm/v7` support is deprecated due to the upstream LSIO images deprecating armhf support.
 
 ## Tags
-Tags correspond with [Got Your Back releases](https://github.com/jay0lee/got-your-back/releases). `:latest` refers to the latest published release and all releases since 1.40 are available as individual tags (e.g. `awbn/gyb:1.40` contains GYB v1.40).
+Tags correspond with [Got Your Back releases](https://github.com/GAM-team/got-your-back/releases). `:latest` refers to the latest published release and all releases since 1.40 are available as individual tags (e.g. `awbn/gyb:1.40` contains GYB v1.40).
 
 Starting with 1.97 there's also a [rootless variant](#rootless-variant). Its tags add `-rootless` to the version (e.g. `awbn/gyb:1.97-rootless`), and `awbn/gyb:rootless` points to the latest release.
 
@@ -21,7 +21,7 @@ If you're upgrading from an earlier version, these are the changes to be aware o
 - **Failure emails** are sent with msmtp instead of ssmtp. The settings are the same, and the email now includes the last 200 lines of the job's output. Unlike ssmtp, msmtp checks the SMTP server's certificate, so if your server uses a self-signed certificate, set `SMTP_TLS_VERIFY=NO`.
 
 ## Usage
-[GYB](https://github.com/jay0lee/got-your-back) requires some bootstrapping to create a new project before you can run. For complete bootstrapping steps, see the [GYB Wiki](https://github.com/jay0lee/got-your-back/wiki#running-gyb-for-the-first-time).
+[GYB](https://github.com/GAM-team/got-your-back) requires some bootstrapping to create a new project before you can run. For complete bootstrapping steps, see the [GYB Wiki](https://github.com/GAM-team/got-your-back/wiki#running-gyb-for-the-first-time).
 
 ### First Run
 ```bash
@@ -70,7 +70,7 @@ docker run -d \
 ```
 
 ### Restoring from backup
-See [GYB's wiki](https://github.com/jay0lee/got-your-back/wiki#performing-a-restore) for information on how to restore from a backup. Running the command in a container might look like:
+See [GYB's wiki](https://github.com/GAM-team/got-your-back/wiki#performing-a-restore) for information on how to restore from a backup. Running the command in a container might look like:
 ```bash
 docker run -it -e EMAIL=example@gmail.com -v ${PWD}/config:/config awbn/gyb /app/gyb --action restore
 ```
@@ -89,9 +89,9 @@ The container can also send you an email when a job fails, with the last 200 lin
 Job output goes to the container's log. If you set `LOG_FILE`, it's also written to that file, with a timestamp on each line. Once the file is over 512 KiB it's rotated before the next job, and the last five copies are kept, compressed. GYB updates its progress counters in place, so only the final count is logged.
 
 ### Customizing the jobs
-By default the container has two jobs which are run on a regular schedule. The 'Full' job runs at 1am every Sunday (timezone depends on the container's TZ) and does a full backup. The incremental job runs at 1am Monday-Saturday and does a partial backup using GYB's [`--search` parameter](https://github.com/jay0lee/got-your-back/wiki#improving-backup-speed-incremental-daily-backups). You can customize the timing of these jobs and the GYB command which is run using environment variables. You can also define your own custom job as well.
+By default the container has two jobs which are run on a regular schedule. The 'Full' job runs at 1am every Sunday (timezone depends on the container's TZ) and does a full backup. The incremental job runs at 1am Monday-Saturday and does a partial backup using GYB's [`--search` parameter](https://github.com/GAM-team/got-your-back/wiki#improving-backup-speed-incremental-daily-backups). You can customize the timing of these jobs and the GYB command which is run using environment variables. You can also define your own custom job as well.
 
-To run the full job at a different schedule, set the `JOB_FULL_CRON` env variable to [valid cron syntax](https://crontab.guru). To run a different command for that job (e.g., to include only a particular label), set the `JOB_FULL_CMD` env variable to `/app/gyb <valid gyb command>`. See the [GYB Wiki](https://github.com/jay0lee/got-your-back/wiki) for more info on valid GYB commands.
+To run the full job at a different schedule, set the `JOB_FULL_CRON` env variable to [valid cron syntax](https://crontab.guru). To run a different command for that job (e.g., to include only a particular label), set the `JOB_FULL_CMD` env variable to `/app/gyb <valid gyb command>`. See the [GYB Wiki](https://github.com/GAM-team/got-your-back/wiki) for more info on valid GYB commands.
 
 In addition to the `JOB_FULL_` job, there are also the `JOB_INC_` and `JOB_EXTRA_` jobs. By default, the extra job is not used, but could be used to, e.g., back up a particular label more often. See the [Parameters](#parameters) section for more details.
 
@@ -136,7 +136,7 @@ By default the container creates all new files in `/config` with a umask of `077
 | `-v /config` | - | All data is stored in this volume |
 
 ## Bootstrapping Notes
-See the [GYB Wiki](https://github.com/jay0lee/got-your-back/wiki#running-gyb-for-the-first-time) for authoritative steps. These are some rough notes:
+See the [GYB Wiki](https://github.com/GAM-team/got-your-back/wiki#running-gyb-for-the-first-time) for authoritative steps. These are some rough notes:
 
 - Run `docker run -it -e EMAIL=example@gmail.com -v ${PWD}/config:/config awbn/gyb /app/gyb --action create-project` and open the URL provided in the console
 - Give access to GAM and paste the token into console
@@ -155,7 +155,7 @@ See the [GYB Wiki](https://github.com/jay0lee/got-your-back/wiki#running-gyb-for
   - Visit provided URL and paste token into the console
     - Google may warn you that the app is not verified; this is the app that you created in the step above (to verify: click the name of the app and check that the email matches what you entered as the developer email above). You're giving yourself permissions to your own data
   - At this point the credentials should be fully saved and the service account authorized
-    - Note: If you are using an 'external' app with a status of 'testing' the tokens expire every seven days and need to be manually refereshed. See [this issue](https://github.com/jay0lee/got-your-back/issues/282) and [Google's documentation](https://support.google.com/cloud/answer/10311615#zippy=%2Ctesting)
+    - Note: If you are using an 'external' app with a status of 'testing' the tokens expire every seven days and need to be manually refereshed. See [this issue](https://github.com/GAM-team/got-your-back/issues/282) and [Google's documentation](https://support.google.com/cloud/answer/10311615#zippy=%2Ctesting)
 
 ## Rootless variant
 The `-rootless` images (built from `rootless.Dockerfile`) don't need root at all. There's no s6 init, no `PUID`/`PGID`, and nothing changes file ownership at startup: GYB simply runs as whichever user you start the container with. This makes it a good fit if you want to drop all capabilities and use a read-only root filesystem, or if your platform picks the user for you.
